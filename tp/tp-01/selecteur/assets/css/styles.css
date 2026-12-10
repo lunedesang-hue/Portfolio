@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Coming+Soon&display=swap');
+
+ol>li:first-child {
+    color:blue;
+}
+
+ol li:nth-child(1) ul li:first-child {
+    color:red;
+}
+
+ol li:nth-child(1) ul li:last-child {
+    color:green;
+}
+
+ol li:nth-child(1) ul li:nth-child(2) {
+    color:red;
+}
+
+ol>li:last-child {
+    color:gray;
+}
+
+p span span {
+    color:pink
+}
+
+body {
+  font-family: "Coming Soon", cursive;
+  font-weight: 400;
+  font-style: normal;
+}

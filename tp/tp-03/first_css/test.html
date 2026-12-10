@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un guide pratique pour apprendre à créer ton premier site web avec HTML, CSS et JavaScript.">
+    <title>Webstarter — Apprends à créer ton site</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #101218;
+            --surface: #181b24;
+            --surface-light: #20242f;
+            --text: #f2f3f5;
+            --muted: #a4a8b5;
+            --line: #303440;
+            --accent: #c4f06b;
+            --purple: #b6a1ff;
+            --blue: #83caff;
+            --radius: 18px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        a { color: inherit; }
+        button { font: inherit; }
+        code, pre { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
+        code { color: var(--accent); }
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 16px;
+            z-index: 20;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #141711;
+        }
+        .skip-link:focus { top: 12px; }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px max(5vw, calc((100vw - 1180px) / 2));
+            border-bottom: 1px solid var(--line);
+            background: rgb(16 18 24 / 92%);
+            backdrop-filter: blur(14px);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
+        .brand-mark {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #141711;
+            font-size: 15px;
+        }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 18px; }
+        .topbar nav a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+        .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--accent); }
+        main { width: min(1120px, 90%); margin: 0 auto; }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(62px, 10vw, 112px) 0 74px;
+        }
+        .hero::after {
+            position: absolute;
+            top: 24px;
+            right: -80px;
+            z-index: -1;
+            width: 390px;
+            height: 390px;
+            border: 1px solid #c4f06b30;
+            border-radius: 50%;
+            box-shadow: 0 0 0 45px #c4f06b08, 0 0 0 90px #c4f06b05;
+            content: "";
+        }
+        .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        h1 { max-width: 760px; margin: 16px 0; font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.04; letter-spacing: -.06em; }
+        h1 span { color: var(--accent); }
+        .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px 18px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .button.primary { border-color: var(--accent); background: var(--accent); color: #141711; }
+        .button:hover { transform: translateY(-2px); }
+        .button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+        .quick-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+        .quick-facts span, .tag {
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+        section { padding: 54px 0; border-top: 1px solid var(--line); }
+        .section-heading { max-width: 700px; margin-bottom: 26px; }
+        .section-heading h2 { margin: 7px 0; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.04em; }
+        .section-heading p, .muted { color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .card {
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+        .card h3 { margin: 10px 0 7px; font-size: 1.12rem; }
+        .card p { margin: 0; color: var(--muted); }
+        .icon { font-size: 1.45rem; }
+        .tag { display: inline-block; margin-top: 16px; color: var(--accent); }
+        .steps { display: grid; gap: 12px; counter-reset: step; }
+        .step {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 16px;
+            align-items: start;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--surface);
+            counter-increment: step;
+        }
+        .step::before {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--surface-light);
+            color: var(--accent);
+            font-weight: 800;
+            content: counter(step, decimal-leading-zero);
+        }
+        .step h3 { margin: 0 0 4px; }
+        .step p { margin: 0; color: var(--muted); }
+        .code-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #11141b; }
+        .code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+        .copy-button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-light); color: var(--text); cursor: pointer; }
+        .copy-button:hover { border-color: var(--accent); }
+        pre { overflow-x: auto; margin: 0; padding: 20px; color: #d7dbe5; font-size: .88rem; line-height: 1.7; tab-size: 4; }
+        .code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            cursor: pointer;
+        }
+        .check-item input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--accent); }
+        .check-item span { flex: 1; }
+        .progress-wrap { margin: 18px 0; }
+        .progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--muted); font-size: .9rem; }
+        progress { width: 100%; height: 10px; accent-color: var(--accent); }
+        .challenge {
+            padding: clamp(22px, 5vw, 38px);
+            border: 1px solid #c4f06b50;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #c4f06b12, #b6a1ff0b);
+        }
+        .challenge h3 { margin-top: 0; font-size: 1.45rem; }
+        .challenge li { margin: 7px 0; color: var(--muted); }
+        details { padding: 15px 0; border-bottom: 1px solid var(--line); }
+        summary { color: var(--text); font-weight: 700; cursor: pointer; }
+        details p { margin-bottom: 0; color: var(--muted); }
+        footer { padding: 30px 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+        @media (max-width: 760px) {
+            .topbar { align-items: flex-start; }
+            .topbar nav { justify-content: flex-end; gap: 8px 12px; }
+            .grid { grid-template-columns: 1fr; }
+            .code-grid, .checklist { grid-template-columns: 1fr; }
+            .hero::after { right: -250px; }
+        }
+        @media (max-width: 480px) {
+            .topbar { padding: 12px 5%; }
+            .topbar nav { max-width: 210px; font-size: .8rem; }
+            .brand { font-size: .9rem; }
+            .step { grid-template-columns: 38px 1fr; gap: 12px; padding: 14px; }
+            .step::before { width: 36px; height: 36px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Webstarter, accueil">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span>webstarter</span>
+        </a>
+        <nav aria-label="Navigation principale">
+            <a href="#parcours">Parcours</a>
+            <a href="#bases">Les bases</a>
+            <a href="#exemples">Exemples</a>
+            <a href="#defi">Mon défi</a>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <div class="hero">
+            <p class="eyebrow">Ton guide pour te lancer</p>
+            <h1>Tu peux créer <span>ton propre site.</span></h1>
+            <p class="hero-copy">Apprends les bases du web en construisant. HTML pour le contenu, CSS pour le style, JavaScript pour l'interaction : tu as tout ce qu'il faut pour commencer ici.</p>
+            <div class="actions">
+                <a class="button primary" href="#parcours">Commencer le parcours <span aria-hidden="true">&nbsp;↓</span></a>
+                <a class="button" href="#exemples">Voir les exemples de code</a>
+            </div>
+            <div class="quick-facts" aria-label="Informations sur le parcours">
+                <span>Débutant</span><span>Sans installation</span><span>À ton rythme</span>
+            </div>
+        </div>
+
+        <section id="parcours">
+            <div class="section-heading">
+                <p class="eyebrow">Un chemin simple</p>
+                <h2>Les trois briques du web</h2>
+                <p>Un site web, c'est un peu comme une maison : une structure, une décoration et des actions.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <span class="icon" aria-hidden="true">🧱</span>
+                    <h3>HTML — la structure</h3>
+                    <p>Tu organises le contenu avec des titres, des paragraphes, des images, des liens et des formulaires.</p>
+                    <span class="tag">Le squelette</span>
+                </article>
+                <article class="card">
+                    <span class="icon" aria-hidden="true">🎨</span>
+                    <h3>CSS — l'apparence</h3>
+                    <p>Tu choisis les couleurs, les tailles, les espacements et la disposition pour rendre ton site agréable.</p>
+                    <span class="tag">La décoration</span>
+                </article>
+                <article class="card">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <h3>JavaScript — l'interaction</h3>
+                    <p>Tu rends la page vivante : réagir à un clic, afficher un message ou mettre à jour un compteur.</p>
+                    <span class="tag">Les actions</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="bases">
+            <div class="section-heading">
+                <p class="eyebrow">À apprendre dans l'ordre</p>
+                <h2>Ton parcours de création</h2>
+                <p>Va étape par étape. Le plus important, c'est de tester toi-même et de comprendre ce que tu écris.</p>
+            </div>
+            <div class="steps">
+                <article class="step"><div><h3>Prépare tes fichiers</h3><p>Crée un dossier de projet avec <code>index.html</code>, <code>style.css</code> et <code>script.js</code>. Ouvre le dossier dans Visual Studio Code.</p></div></article>
+                <article class="step"><div><h3>Construis le contenu en HTML</h3><p>Apprends <code>h1</code> à <code>h6</code>, <code>p</code>, <code>a</code>, <code>img</code>, <code>ul</code>/<code>li</code> et les éléments sémantiques <code>header</code>, <code>main</code>, <code>section</code>, <code>footer</code>.</p></div></article>
+                <article class="step"><div><h3>Mets-le en forme avec CSS</h3><p>Commence par les couleurs et les polices, puis découvre les marges, le modèle de boîte, Flexbox, Grid et les règles responsive.</p></div></article>
+                <article class="step"><div><h3>Ajoute une interaction</h3><p>Avec JavaScript, sélectionne un élément, écoute un événement comme <code>click</code> et change le texte ou une classe CSS.</p></div></article>
+                <article class="step"><div><h3>Teste et améliore</h3><p>Redimensionne la fenêtre, vérifie les liens et les images, lis les erreurs dans la console du navigateur et corrige une chose à la fois.</p></div></article>
+            </div>
+        </section>
+
+        <section id="exemples">
+            <div class="section-heading">
+                <p class="eyebrow">À copier puis à modifier</p>
+                <h2>Un premier site, en trois fichiers</h2>
+                <p>Ces exemples sont volontairement courts. Essaie de changer un titre, une couleur ou le texte du bouton pour voir ce qui se passe.</p>
+            </div>
+            <div class="code-grid">
+                <article class="code-card">
+                    <div class="code-head"><span>index.html — structure</span><button class="copy-button" type="button" data-copy="code-html">Copier</button></div>
+                    <pre><code id="code-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mon premier site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Bienvenue chez moi&lt;/h1&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;p&gt;Je crée ma première page web !&lt;/p&gt;
+    &lt;button id="mon-bouton"&gt;Clique ici&lt;/button&gt;
+    &lt;p id="message"&gt;&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </article>
+                <article class="code-card">
+                    <div class="code-head"><span>style.css — apparence</span><button class="copy-button" type="button" data-copy="code-css">Copier</button></div>
+                    <pre><code id="code-css">body {
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #20212a;
+}
+
+main {
+  max-width: 650px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+}
+
+button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #5264e8;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  main { padding: 1rem; }
+}</code></pre>
+                </article>
+                <article class="code-card">
+                    <div class="code-head"><span>script.js — interaction</span><button class="copy-button" type="button" data-copy="code-js">Copier</button></div>
+                    <pre><code id="code-js">const bouton = document.querySelector("#mon-bouton");
+const message = document.querySelector("#message");
+
+bouton.addEventListener("click", () =&gt; {
+  message.textContent = "Bravo, ton JavaScript fonctionne !";
+});</code></pre>
+                </article>
+                <article class="card">
+                    <span class="eyebrow">À retenir</span>
+                    <h3>Comment les fichiers se parlent ?</h3>
+                    <p><code>link</code> relie le CSS à la page. <code>script</code> charge JavaScript. L'attribut <code>defer</code> attend que le HTML soit prêt. Les chemins doivent correspondre aux noms et emplacements de tes fichiers.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="competences">
+            <div class="section-heading">
+                <p class="eyebrow">Les bons réflexes</p>
+                <h2>Ce qui fait un bon site</h2>
+                <p>Un beau site doit aussi être facile à utiliser, lisible et accessible sur différents écrans.</p>
+            </div>
+            <div class="grid">
+                <article class="card"><h3>📱 Responsive</h3><p>Utilise des tailles flexibles et des media queries pour adapter la mise en page au téléphone et à l'ordinateur.</p></article>
+                <article class="card"><h3>♿ Accessible</h3><p>Donne un texte alternatif aux images, utilise les bons éléments HTML et assure-toi que le site se navigue au clavier.</p></article>
+                <article class="card"><h3>🔎 Clair et rapide</h3><p>Choisis un titre descriptif, compresse les images et garde une navigation simple avec des liens compréhensibles.</p></article>
+                <article class="card"><h3>🧭 Bien organisé</h3><p>Indente ton code, choisis des noms explicites et range les images dans un dossier dédié.</p></article>
+                <article class="card"><h3>🧪 Testé</h3><p>Vérifie le rendu dans le navigateur, teste les liens et regarde la console si quelque chose ne marche pas.</p></article>
+                <article class="card"><h3>🔐 Prudent</h3><p>Ne mets jamais de mot de passe, de clé secrète ou d'information personnelle dans le code public de ton site.</p></article>
+            </div>
+        </section>
+
+        <section id="progression">
+            <div class="section-heading">
+                <p class="eyebrow">Ta progression</p>
+                <h2>Ta checklist de départ</h2>
+                <p>Coche les notions que tu as testées. Ta progression est enregistrée sur cet appareil.</p>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-label"><span>Notions explorées</span><span id="progress-text">0 / 8</span></div>
+                <progress id="progress-bar" value="0" max="8" aria-label="Progression des notions"></progress>
+            </div>
+            <div class="checklist">
+                <label class="check-item"><input type="checkbox" data-progress="html"><span>Je sais créer une page HTML avec un titre et des paragraphes.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="links"><span>Je sais ajouter un lien et une image avec un texte alternatif.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="css"><span>Je sais relier un fichier CSS et modifier les couleurs.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="box"><span>Je comprends les marges, le padding et la largeur d'un élément.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="layout"><span>J'ai essayé Flexbox ou Grid pour organiser des éléments.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="responsive"><span>J'ai testé mon site sur un petit écran.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="js"><span>J'ai fait réagir un bouton avec JavaScript.</span></label>
+                <label class="check-item"><input type="checkbox" data-progress="debug"><span>J'ai corrigé un problème en lisant la console du navigateur.</span></label>
+            </div>
+        </section>
+
+        <section id="defi">
+            <div class="section-heading">
+                <p class="eyebrow">Place à la pratique</p>
+                <h2>Ton premier mini-projet</h2>
+            </div>
+            <div class="challenge">
+                <h3>Crée une page de présentation sur un sujet que tu aimes</h3>
+                <p class="muted">Par exemple : un jeu, un sport, une musique, un animal ou un projet futur.</p>
+                <ol>
+                    <li>Ajoute un titre, une introduction et une image avec un texte alternatif.</li>
+                    <li>Présente trois choses que tu aimes avec une liste ou des cartes.</li>
+                    <li>Choisis tes couleurs et organise les éléments avec Flexbox ou Grid.</li>
+                    <li>Ajoute un bouton qui affiche un message quand on clique dessus.</li>
+                    <li>Vérifie que la page reste agréable à lire sur téléphone.</li>
+                </ol>
+                <p><strong>Conseil :</strong> construis d'abord une version simple qui fonctionne, puis améliore le design petit à petit.</p>
+            </div>
+        </section>
+
+        <section id="questions">
+            <div class="section-heading">
+                <p class="eyebrow">Questions fréquentes</p>
+                <h2>Si tu bloques</h2>
+            </div>
+            <details><summary>Où est-ce que je vois le résultat de mon code ?</summary><p>Enregistre ton fichier HTML et ouvre-le dans un navigateur. À chaque modification, enregistre puis actualise la page. Une extension de prévisualisation peut aussi actualiser automatiquement.</p></details>
+            <details><summary>Pourquoi mon CSS ne s'applique pas ?</summary><p>Vérifie le nom du fichier, le chemin dans <code>href</code>, les accolades et les points-virgules. Assure-toi aussi que le sélecteur CSS correspond bien à l'élément HTML.</p></details>
+            <details><summary>Dois-je tout apprendre avant de commencer ?</summary><p>Non. Apprends une notion, utilise-la dans une petite page, puis ajoute la suivante. Se tromper et corriger fait partie de l'apprentissage.</p></details>
+        </section>
+    </main>
+    <footer><p>Fait pour apprendre en pratiquant. Maintenant, à toi de créer quelque chose !</p></footer>
+
+    <script>
+        const checkboxes = document.querySelectorAll("[data-progress]");
+        const progressBar = document.querySelector("#progress-bar");
+        const progressText = document.querySelector("#progress-text");
+
+        function updateProgress() {
+            const completed = [...checkboxes].filter((checkbox) => checkbox.checked).length;
+            progressBar.value = completed;
+            progressText.textContent = `${completed} / ${checkboxes.length}`;
+        }
+
+        checkboxes.forEach((checkbox) => {
+            const storageKey = `webstarter-${checkbox.dataset.progress}`;
+            checkbox.checked = localStorage.getItem(storageKey) === "true";
+            checkbox.addEventListener("change", () => {
+                localStorage.setItem(storageKey, checkbox.checked);
+                updateProgress();
+            });
+        });
+        updateProgress();
+
+        document.querySelectorAll("[data-copy]").forEach((button) => {
+            button.addEventListener("click", async () => {
+                const code = document.querySelector(`#${button.dataset.copy}`).textContent;
+                try {
+                    await navigator.clipboard.writeText(code);
+                    button.textContent = "Copié !";
+                    window.setTimeout(() => { button.textContent = "Copier"; }, 1600);
+                } catch (error) {
+                    button.textContent = "Copie indisponible";
+                    window.setTimeout(() => { button.textContent = "Copier"; }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
