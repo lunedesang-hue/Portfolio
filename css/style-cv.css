@@ -1,5 +1,5 @@
 body {
-    background-image: url(../img/fond-ecrant-page-principal.avif);
+    background-image: url(../img/pngtree-versatile-black-slate-texture-background-for-websites-and-magazine-layouts-image_13661610.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -19,6 +19,7 @@ label{
     position: top: 0;
     background-color: #fff;
     padding: 1rem;
+    border: 2px solid #000000;
 }
 h1{
     color: #0000df;

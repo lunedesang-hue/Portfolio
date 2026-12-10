@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Me Contacter</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-contact.css">
+</head>
+<body>
+    <header>
+        <div id="menu">
+            <div id="flex">
+                <a href="contact.html"><i class="far fa-user" ></i>Mon contact</a>
+                <a href="cv.html"><i class="far fa-address-book" ></i>Mon cv</a>
+                <a href="realisations.html"><i class="fas fa-tv" ></i>Mes tp</a>
+            </div>
+        </div>
+    </header>
+    <form>
+        <fieldset>
+            <div>
+                <label for="lastname">Nom *</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Jean" pattern="[a-zA-Z/É/é/È/è/-/¨/^/ù/Ù/']{2,40}" title="Entrez un nom entre 2 et 40 caractères" requiered>
+            </div>
+
+            <div>
+                <label for="firstname">Prénom *</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Dupont" pattern="[a-zA-Z/É/é/È/è/-/¨/^/ù/Ù/']{2,40}" title="Entrez un nom entre 2 et 40 caractères" required>
+            </div>
+
+            <div>
+                <label for="email">Adresse-mail *</label>
+                <input type="text" id="email" name="email" placeholder="exemple@exemple.fr" required>
+            </div>
+            <div>
+                <label for="time">Projets</label>
+                <select name="time" id="time">
+                    <option value="pas de créneau">Aucune valeur</option>
+                    <option value="Projet de site web">Projet de site web</option>
+                    <option value="Question sur mes réalisations">Question sur mes réalisations</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+        </fieldset>
+        <button type="submit">Envoyer</button>
+        <button type="reset">Effacer</button>
+        <p>* champs obligatoire</p>
+    </form>
+</body>
+</html>
